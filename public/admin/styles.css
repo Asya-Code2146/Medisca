@@ -417,8 +417,9 @@ body {
   font-weight: 600;
   font-family: inherit;
   border: none;
+  text-decoration: none;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
 }
 
 .btn-sm {
@@ -429,17 +430,30 @@ body {
 .btn-primary {
   background-color: var(--teal-primary);
   color: white;
+  box-shadow: 0 3px 0 #0f766e;
 }
 .btn-primary:hover {
   background-color: var(--teal-dark);
+  transform: translate3d(0, -1px, 0);
+}
+.btn-primary:active {
+  transform: translate3d(0, 2px, 0);
+  box-shadow: 0 1px 0 #0f766e;
 }
 
 .btn-secondary {
   background-color: #f1f5f9;
   color: var(--text-main);
+  border: 1px solid var(--border-color);
+  text-decoration: none;
+  box-shadow: 0 2px 0 #cbd5e1;
 }
 .btn-secondary:hover {
   background-color: #e2e8f0;
+}
+.btn-secondary:active {
+  transform: translate3d(0, 2px, 0);
+  box-shadow: 0 0 0 #cbd5e1;
 }
 
 .btn-logout {
@@ -448,12 +462,17 @@ body {
   border: 1px solid var(--border-color);
   text-decoration: none;
   font-weight: 600;
-  transition: all 0.2s ease;
+  box-shadow: 0 2px 0 #cbd5e1;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease, color 0.15s ease;
 }
 .btn-logout:hover {
   background-color: #fee2e2;
   color: #dc2626;
   border-color: #fca5a5;
+}
+.btn-logout:active {
+  transform: translate3d(0, 2px, 0);
+  box-shadow: 0 0 0 #fca5a5;
 }
 
 

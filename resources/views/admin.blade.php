@@ -6,7 +6,7 @@
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>Admin Medisca - Laporan Bug, Error &amp; Keamanan</title>
   <link rel="icon" type="image/png" href="/logo.png">
-  <link rel="stylesheet" href="/admin/styles.css?v=3">
+  <link rel="stylesheet" href="/admin/styles.css?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
