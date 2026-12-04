@@ -321,7 +321,9 @@ async function checkAuthStatus() {
           const adminBtn = document.createElement('a');
           adminBtn.href = '/admin';
           adminBtn.className = 'btn btn-secondary';
+          adminBtn.style.marginLeft = '14px';
           adminBtn.style.marginRight = '8px';
+          adminBtn.style.verticalAlign = 'middle';
           adminBtn.innerText = 'Panel Admin';
           const whoContainer = $('#who').parentElement;
           if (whoContainer && !$('#btnToAdmin')) {

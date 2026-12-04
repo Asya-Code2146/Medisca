@@ -27,35 +27,64 @@ Dibangun dengan antarmuka yang ramah pengguna, cepat, dan responsif, Medisca men
 
 ## Fitur Utama
 
-### 1. Pencatatan Rekam Medis Siswa
-- Pencatatan keluhan siswa sakit secara terstruktur (nama, kelas, gejala, penanganan awal).
-- Riwayat pemberian obat yang otomatis terintegrasi dengan pengurangan stok obat.
-- Status observasi siswa yang fleksibel (Pulih / Istirahat di UKS / Rujuk ke Fasilitas Kesehatan).
+### 1. Pencatatan Rekam Medis & Surat Dispensasi Otomatis
+- Pencatatan keluhan siswa sakit secara terstruktur (nama, kelas, gejala, obat diberikan, tindakan, dan status).
+- Riwayat pemberian obat yang otomatis mengurangi stok obat di database secara real-time.
+- Fitur cetak **Surat Izin / Surat Sakit / Surat Rujukan UKS** otomatis lengkap dengan kop resmi sekolah, nomor surat dinas, rincian kondisi medis, dan kolom tanda tangan Guru Piket serta Petugas UKS dalam format PDF / cetak A4.
 
 ### 2. Manajemen Stok Obat & Peringatan Dini
 - Pendataan 23 jenis obat dan perlengkapan P3K yang bersumber dari inventaris nyata UKS sekolah.
 - Kategori obat lengkap: Cair/Sirup, Tablet/Kapsul, Salep/Krim, Minyak Herbal, dan Perlengkapan Medis.
-- Fitur restock dan pengurangan cepat dengan indikator peringatan stok menipis secara otomatis.
+- Fitur tambah/kurang stok cepat disertai notifikasi melayang (*toast notification*) dan peringatan dini stok menipis/kritis.
 
-### 3. Role-Based Access Control (RBAC)
+### 3. Laporan & Kartu Statistik Visual
+- Ringkasan kondisi kesehatan sekolah dalam bentuk kartu metrik visual (Total Siswa Sakit, Sedang Dirawat, Dirujuk ke Faskes, Stok Obat Kritis, dan Surat Dispensasi Khusus).
+- Grafik batang keluhan terbanyak serta fitur ekspor data ke file **CSV**.
+
+### 4. Role-Based Access Control (RBAC)
 Sistem memiliki 3 tingkat hak akses pengguna:
-- **Admin**: Akses penuh seluruh sistem, pengelolaan user, serta panel monitoring bug dan keamanan website.
-- **Petugas UKS (`guru_uks`)**: Mengelola rekam medis siswa, data obat, dan pembaruan stok harian.
-- **Pihak Sekolah (`pihak_sekolah`)**: Hak akses read-only untuk memantau data rekap kesehatan dan mencetak laporan.
+- **Admin**: Akses penuh ke Dasbor UKS dan Panel Admin (`/admin`) untuk memantau bug, error sistem, dan aktivitas mencurigakan.
+- **Petugas / Guru UKS (`guru_uks`)**: Mengelola rekam medis siswa sakit, memperbarui stok obat harian, dan mencetak surat izin/rujukan UKS.
+- **Bendahara / Pihak Sekolah (`pihak_sekolah`)**: Hak akses pemantauan (*read-only*) untuk melihat statistik kesehatan siswa, memantau stok obat yang perlu dianggarkan, dan mengunduh laporan CSV.
 
-### 4. Otentikasi Terintegrasi Google OAuth 2.0
-- Login instan satu klik menggunakan akun Google resmi yang terdaftar sebagai penanggung jawab UKS.
+### 5. Otentikasi Terintegrasi Google OAuth 2.0
+- Login instan satu klik menggunakan akun Google resmi yang telah terdaftar sesuai perannya di sekolah.
 - Integrasi *stateless session* yang kompatibel penuh dengan arsitektur cloud serverless.
 - Foto profil Google otomatis sinkron ke profil navbar dan Panel Admin.
 
-### 5. Progressive Web App (PWA)
-- Dapat diinstal langsung (*Add to Home Screen*) di perangkat Android, iOS, maupun desktop PC.
-- Dilengkapi dengan *animated splash screen* dan penanganan instalasi otomatis.
-- Berjalan responsif di berbagai resolusi layar dari ponsel cerdas hingga monitor komputer.
+### 6. Progressive Web App (PWA)
+- Dapat diinstal langsung (*Install Aplikasi / Add to Home Screen*) di perangkat Android, iOS, maupun desktop PC.
+- Dilengkapi dengan *animated splash screen* dan antarmuka 3D responsif yang cepat di layar HP maupun komputer.
 
-### 6. Panel Admin Pemantauan Masalah Website
-- Halaman pemantauan kendala teknis (`/admin`) untuk memfilter laporan bug tampilan, error sistem, dan aktivitas mencurigakan.
-- Status penanganan laporan (*Perlu Ditinjau* atau *Selesai*) dengan modal detail interaktif.
+---
+
+## Cara Akses Website Medisca
+
+1. **Buka Alamat Website:**  
+   Kunjungi **[https://medisca-eta.vercel.app](https://medisca-eta.vercel.app)** melalui browser di HP, tablet, atau laptop.
+2. **Akses Halaman Umum (Tanpa Login):**  
+   Siswa dan pengunjung dapat langsung membaca informasi layanan UKS, panduan gejala ringan, edukasi kesehatan, kontak UKS, dan FAQ pada halaman beranda.
+3. **Masuk ke Dasbor Layanan (Khusus Petugas, Bendahara, Pihak Sekolah & Admin):**  
+   - Klik tombol **Masuk** pada bagian kanan atas (atau tombol **Masuk ke akun** di halaman utama).
+   - Pilih **Masuk dengan Google** untuk login otomatis menggunakan akun Gmail yang telah didaftarkan, atau masukkan **Nama pengguna / Email** beserta **Kata sandi** akun Medisca.
+   - Sistem akan langsung mengarahkan pengguna ke halaman sesuai hak aksesnya: **Dasbor UKS** (`/dashboard`) untuk Petugas/Guru UKS dan Bendahara/Pihak Sekolah, atau **Panel Admin** (`/admin`) untuk Administrator.
+4. **Pasang Sebagai Aplikasi (Opsional):**  
+   Klik tombol **Install Aplikasi** di bar navigasi (atau pilih *Tambahkan ke Layar Utama* di menu browser HP) agar Medisca bisa dibuka langsung layaknya aplikasi ponsel.
+
+---
+
+## Cara Kerja Sistem Medisca
+
+1. **Pencatatan Kunjungan Siswa Sakit:**  
+   Saat siswa datang ke ruang UKS, Petugas / Guru UKS masuk ke menu **Siswa sakit**, mengisi tanggal, nama, kelas, kategori keluhan, obat yang diberikan, tindakan medis, dan status kondisi siswa (`sedang_dirawat`, `selesai`, atau `dirujuk`), lalu klik **Simpan Rekam Medis**.
+2. **Pemotongan Stok Obat Otomatis:**  
+   Ketika petugas memilih obat dan jumlahnya pada formulir siswa sakit, sistem backend Laravel secara otomatis memotong sisa stok obat di database **Supabase PostgreSQL** dan memperbarui status stok (`aman`, `menipis`, atau `kritis`) tanpa perlu menghitung manual.
+3. **Penerbitan Surat Izin / Rujukan UKS:**  
+   Pada tabel data siswa sakit, petugas cukup menekan tombol **Surat Izin** / **Surat Sakit** / **Surat Rujukan** pada baris siswa yang bersangkutan. Sistem langsung menyusun surat resmi bernomor dinas lengkap dengan kop SMKN 5 Telkom Banda Aceh dan dapat langsung dicetak atau disimpan menjadi PDF.
+4. **Pemantauan oleh Bendahara & Pihak Sekolah:**  
+   Akun Bendahara atau Pihak Sekolah dapat masuk ke tab **Stok obat** dan **Laporan** untuk melihat daftar obat yang stoknya mulai menipis/kritis sebagai dasar pengadaan dana serta mengunduh rekapitulasi laporan dalam format CSV.
+5. **Pemantauan Stabilitas oleh Admin Website:**  
+   Admin dapat berpindah antara **Dasbor UKS** dan **Panel Admin** (`/admin`) untuk memantau serta menindaklanjuti catatan bug tampilan, error server, maupun aktivitas login yang mencurigakan.
 
 ---
 
