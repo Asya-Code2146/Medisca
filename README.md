@@ -88,18 +88,6 @@ Sistem memiliki 3 tingkat hak akses pengguna:
 
 ---
 
-## Teknologi yang Digunakan
-
-- **Backend Framework**: Laravel 12 (PHP 8.3+)
-- **Database Utama**: Supabase Cloud PostgreSQL (via Transaction Pooler)
-- **Database Alternatif**: MySQL / SQLite
-- **Autentikasi**: Laravel Breeze & Laravel Socialite (Google OAuth 2.0)
-- **Deployment**: Vercel Serverless Platform
-- **PWA**: Service Worker & Web App Manifest
-- **Desain & UI**: HTML5 Semantik, CSS3 Modern (CSS Grid/Flexbox), Tipografi Plus Jakarta Sans
-
----
-
 ## Akun Demo Pengujian
 
 Anda dapat mencoba masuk menggunakan akun demo berikut:
@@ -111,6 +99,18 @@ Anda dapat mencoba masuk menggunakan akun demo berikut:
 | **Pihak Sekolah** | `sekolah` *(atau sekolah@medisca.sch.id)* | `sekolah123` |
 
 Atau klik tombol **Masuk dengan Google** untuk masuk menggunakan akun Gmail yang telah didaftarkan.
+
+---
+
+## Teknologi yang Digunakan
+
+- **Backend Framework**: Laravel 12 (PHP 8.3+)
+- **Database Utama**: Supabase Cloud PostgreSQL (via Transaction Pooler)
+- **Database Alternatif**: MySQL / SQLite
+- **Autentikasi**: Laravel Breeze & Laravel Socialite (Google OAuth 2.0)
+- **Deployment**: Vercel Serverless Platform
+- **PWA**: Service Worker & Web App Manifest
+- **Desain & UI**: HTML5 Semantik, CSS3 Modern (CSS Grid/Flexbox), Tipografi Plus Jakarta Sans
 
 ---
 
