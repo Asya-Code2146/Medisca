@@ -311,6 +311,8 @@ async function checkAuthStatus() {
             ? 'Administrator'
             : currentUser.role === 'guru_uks'
             ? 'Petugas / Guru UKS'
+            : currentUser.email === 'nellyagustina120874@gmail.com'
+            ? 'Bendahara Sekolah (Monitoring)'
             : 'Pihak Sekolah (Monitoring)';
         const roleClass =
           currentUser.role === 'admin' ? 'role-admin' : currentUser.role === 'guru_uks' ? 'role-guru' : 'role-sekolah';
@@ -579,7 +581,11 @@ if (goBtn) {
         $('#site').style.display = 'none';
         $('#app').classList.add('on');
         const roleLabel =
-          currentUser.role === 'guru_uks' ? 'Petugas / Guru UKS' : 'Pihak Sekolah (Monitoring)';
+          currentUser.role === 'guru_uks'
+            ? 'Petugas / Guru UKS'
+            : currentUser.email === 'nellyagustina120874@gmail.com'
+            ? 'Bendahara Sekolah (Monitoring)'
+            : 'Pihak Sekolah (Monitoring)';
         const roleClass = currentUser.role === 'guru_uks' ? 'role-guru' : 'role-sekolah';
         $('#who').innerHTML = `Masuk sebagai: <b>${esc(currentUser.name)}</b> <span class="role-badge ${roleClass}">${roleLabel}</span>`;
         $('#navLogin').style.display = 'none';

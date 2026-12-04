@@ -57,10 +57,20 @@ class GoogleController extends Controller
                 'nadiraazzahra1329@gmail.com',
             ];
 
+            $sekolahEmails = [
+                'nellyagustina120874@gmail.com',
+            ];
+
+            $guruUksEmails = [
+                'mirnawatibambi@gmail.com',
+            ];
+
             if (in_array($email, $adminEmails, true) || str_starts_with($email, 'admin@')) {
                 $role = 'admin';
-            } elseif (str_starts_with($email, 'sekolah@')) {
+            } elseif (in_array($email, $sekolahEmails, true) || str_starts_with($email, 'sekolah@')) {
                 $role = 'pihak_sekolah';
+            } elseif (in_array($email, $guruUksEmails, true)) {
+                $role = 'guru_uks';
             } else {
                 $role = 'guru_uks';
             }

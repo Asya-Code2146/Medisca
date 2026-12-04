@@ -60,6 +60,24 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        User::updateOrCreate(
+            ['email' => 'nellyagustina120874@gmail.com'],
+            [
+                'name' => 'Nelly Agustina',
+                'password' => Hash::make('sekolah123'),
+                'role' => 'pihak_sekolah',
+            ]
+        );
+
+        User::updateOrCreate(
+            ['email' => 'mirnawatibambi@gmail.com'],
+            [
+                'name' => 'Mirnawati',
+                'password' => Hash::make('uks123'),
+                'role' => 'guru_uks',
+            ]
+        );
+
         $complaints = [
             ['nama_keluhan' => 'Demam timbang tinggi dan berat badan', 'deskripsi' => 'Pemeriksaan suhu dan pengukuran berat/tinggi badan'],
             ['nama_keluhan' => 'Demam, flu, batuk', 'deskripsi' => 'Gejala infeksi saluran pernapasan atas'],
